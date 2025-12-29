@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آزمایشگاه تزریق SQL - صفحه اصلی</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            min-height: 100vh;
+            padding-top: 30px;
+            font-family: 'Vazirmatn', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .main-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+            transition: transform 0.3s;
+        }
+        .main-card:hover {
+            transform: translateY(-5px);
+        }
+        .vulnerability-card {
+            border-right: 5px solid #dc3545;
+        }
+        .secure-card {
+            border-right: 5px solid #28a745;
+        }
+        .header-icon {
+            font-size: 2.5rem;
+            margin-left: 15px;
+        }
+        .warning-badge {
+            animation: pulse 2s infinite;
+            font-size: 0.8rem;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 1.5rem;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+</head>
+<body>
+    <div class="container">
+        <!-- هدر اصلی -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="main-card p-5 text-center">
+                    <div class="d-flex justify-content-center align-items-center mb-4">
+                        <i class="bi bi-database-fill-gear header-icon text-primary"></i>
+                        <h1 class="display-4 fw-bold">آزمایشگاه تزریق SQL</h1>
+                    </div>
+                    <p class="lead text-muted">
+                        محیط آموزشی جامع برای یادگیری، آزمایش و دفاع در برابر حملات تزریق SQL
+                    </p>
+                    <div class="alert alert-warning d-inline-block">
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+                        <strong>توجه:</strong> این پروژه فقط برای اهداف آموزشی طراحی شده است
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- کارت‌های ویژگی‌ها -->
+        <div class="row mb-4">
+            <div class="col-md-3 mb-3">
+                <div class="card text-center h-100">
+                    <div class="card-body">
+                        <div class="feature-icon bg-primary text-white">
+                            <i class="bi bi-bug-fill"></i>
+                        </div>
+                        <h5 class="card-title">آسیب‌پذیری‌های واقعی</h5>
+                        <p class="card-text">صفحه‌های با آسیب‌پذیری‌های واقعی برای آزمایش</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card text-center h-100">
+                    <div class="card-body">
+                        <div class="feature-icon bg-success text-white">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <h5 class="card-title">دفاع امن</h5>
+                        <p class="card-text">پیاده‌سازی روش‌های دفاعی استاندارد</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card text-center h-100">
+                    <div class="card-body">
+                        <div class="feature-icon bg-info text-white">
+                            <i class="bi bi-tools"></i>
+                        </div>
+                        <h5 class="card-title">ابزارهای تست</h5>
+                        <p class="card-text">مجموعه کامل ابزارهای تست نفوذ</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card text-center h-100">
+                    <div class="card-body">
+                        <div class="feature-icon bg-warning text-white">
+                            <i class="bi bi-file-text"></i>
+                        </div>
+                        <h5 class="card-title">گزارش‌گیری</h5>
+                        <p class="card-text">سیستم گزارش‌گیری پیشرفته</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- بخش‌های اصلی -->
+        <div class="row">
+            <!-- بخش آسیب‌پذیر -->
+            <div class="col-md-6 mb-4">
+                <div class="main-card vulnerability-card p-4 h-100">
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-exclamation-triangle-fill text-danger fs-3"></i>
+                        <h4 class="me-3 mb-0">صفحه‌های آسیب‌پذیر</h4>
+                        <span class="badge bg-danger warning-badge">آزمایش با احتیاط</span>
+                    </div>
+                    <p class="text-muted mb-4">این صفحه‌ها دارای آسیب‌پذیری‌های عمدی برای آموزش هستند</p>
+                    
+                    <div class="list-group">
+                        <a href="/vulnerable_login" class="list-group-item list-group-item-action border-start-0 border-end-0">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="mb-1">
+                                        <i class="bi bi-box-arrow-in-right text-danger"></i>
+                                        لاگین آسیب‌پذیر
+                                    </h6>
+                                    <small class="text-muted">تزریق کلاسیک SQL</small>
+                                </div>
+                                <span class="badge bg-danger">تست</span>
+                            </div>
+                        </a>
+                        
+                        <a href="/vulnerable_search?q=" class="list-group-item list-group-item-action border-start-0 border-end-0">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="mb-1">
+                                        <i class="bi bi-search text-danger"></i>
+                                        جستجوی آسیب‌پذیر
+                                    </h6>
+                                    <small class="text-muted">تزریق UNION-Based</small>
+                                </div>
+                                <span class="badge bg-danger">تست</span>
+                            </div>
+                        </a>
+                        
+                        <a href="/vulnerable_report" class="list-group-item list-group-item-action border-start-0 border-end-0">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="mb-1">
+                                        <i class="bi bi-graph-up text-danger"></i>
+                                        گزارش آسیب‌پذیر
+                                    </h6>
+                                    <small class="text-muted">تزریق Time-Based Blind</small>
+                                </div>
+                                <span class="badge bg-danger">تست</span>
+                            </div>
+                        </a>
+                        
+                        <a href="/products" class="list-group-item list-group-item-action border-start-0 border-end-0">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="mb-1">
+                                        <i class="bi bi-cart text-danger"></i>
+                                        محصولات
+                                    </h6>
+                                    <small class="text-muted">تزریق Blind-Based</small>
+                                </div>
+                                <span class="badge bg-danger">تست</span>
+                            </div>
+                        </a>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <h6 class="border-bottom pb-2">پیلودهای نمونه:</h6>
+                        <div class="alert alert-light">
+                            <code>' OR '1'='1</code><br>
+                            <small class="text-muted">بای‌پس احراز هویت</small>
+                        </div>
+                        <div class="alert alert-light">
+                            <code>' UNION SELECT 1,2,3--</code><br>
+                            <small class="text-muted">تست UNION</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- بخش امن -->
+            <div class="col-md-6 mb-4">
+                <div class="main-card secure-card p-4 h-100">
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="bi bi-shield-check text-success fs-3"></i>
+                        <h4 class="me-3 mb-0">صفحه‌های امن</h4>
+                        <span class="badge bg-success">ایمن</span>
+                    </div>
+                    <p class="text-muted mb-4">پیاده‌سازی با استانداردهای امنیتی</p>
+                    
+                    <div class="list-group">
+                        <a href="/secure_login" class="list-group-item list-group-item-action border-start-0 border-end-0">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="mb-1">
+                                        <i class="bi bi-shield-lock text-success"></i>
+                                        لاگین امن
+                                    </h6>
+                                    <small class="text-muted">Parameterized Queries</small>
+                                </div>
+                                <span class="badge bg-success">ایمن</span>
+                            </div>
+                        </a>
+                        
+                        <div class="list-group-item border-start-0 border-end-0">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="mb-1">
+                                        <i class="bi bi-person-badge text-warning"></i>
+                                        پروفایل کاربر
+                                    </h6>
+                                    <small class="text-muted">تست Second-Order Injection</small>
+                                </div>
+                                <div>
+                                    <a href="/vulnerable_profile/1" class="btn btn-sm btn-outline-warning">پروفایل ۱</a>
+                                    <a href="/vulnerable_profile/2" class="btn btn-sm btn-outline-warning">پروفایل ۲</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <h6 class="border-bottom pb-2">اعتبارهای تست:</h6>
+                        <div class="row g-2">
+                            <div class="col-12">
+                                <div class="alert alert-success">
+                                    <strong>مدیر سیستم:</strong><br>
+                                    کاربر: <code>admin</code> | رمز: <code>Admin123</code>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="alert alert-info">
+                                    <strong>کاربر عادی:</strong><br>
+                                    کاربر: <code>user1</code> | رمز: <code>User123</code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- دسترسی سریع به ابزارها -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="main-card p-4">
+                    <h4 class="mb-4">
+                        <i class="bi bi-lightning-charge text-warning"></i>
+                        ابزارهای تست سریع
+                    </h4>
+                    
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="bi bi-robot text-primary"></i>
+                                        تست خودکار
+                                    </h5>
+                                    <p class="card-text">اجرای تست نفوذ خودکار</p>
+                                    <div class="alert alert-light">
+                                        <small>
+                                            <code>python scripts/automated_pentest.py</code>
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4 mb-3">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="bi bi-eye text-danger"></i>
+                                        سیستم تشخیص نفوذ
+                                    </h5>
+                                    <p class="card-text">مانیتورینگ بلادرنگ</p>
+                                    <div class="alert alert-light">
+                                        <small>
+                                            <code>python scripts/ids_system.py</code>
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4 mb-3">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="bi bi-hammer text-success"></i>
+                                        تولید پیلود
+                                    </h5>
+                                    <p class="card-text">تولید خودکار پیلودها</p>
+                                    <div class="alert alert-light">
+                                        <small>
+                                            <code>python payloads/payload_generator.py</code>
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- راهنمای شروع -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="main-card p-4 bg-dark text-light">
+                    <h4 class="text-warning mb-3">
+                        <i class="bi bi-play-circle"></i>
+                        راهنمای شروع سریع
+                    </h4>
+                    
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="text-center mb-3">
+                                <div class="bg-primary rounded-circle d-inline-flex p-3 mb-2">
+                                    <i class="bi bi-1-circle fs-2"></i>
+                                </div>
+                                <h6>نصب پیش‌نیازها</h6>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="text-center mb-3">
+                                <div class="bg-success rounded-circle d-inline-flex p-3 mb-2">
+                                    <i class="bi bi-2-circle fs-2"></i>
+                                </div>
+                                <h6>راه‌اندازی دیتابیس</h6>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="text-center mb-3">
+                                <div class="bg-info rounded-circle d-inline-flex p-3 mb-2">
+                                    <i class="bi bi-3-circle fs-2"></i>
+                                </div>
+                                <h6>اجرای برنامه</h6>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="text-center mb-3">
+                                <div class="bg-warning rounded-circle d-inline-flex p-3 mb-2">
+                                    <i class="bi bi-4-circle fs-2"></i>
+                                </div>
+                                <h6>شروع آزمایش</h6>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <a href="#quickStart" class="btn btn-warning btn-lg" data-bs-toggle="collapse">
+                            <i class="bi bi-arrow-down-circle"></i>
+                            نمایش دستورات کامل
+                        </a>
+                    </div>
+                    
+                    <div class="collapse mt-4" id="quickStart">
+                        <div class="alert alert-light text-dark">
+                            <pre class="mb-0"><code>
+# مرحله 1: نصب پیش‌نیازها
+pip install flask sqlite3 requests beautifulsoup4
+
+# مرحله 2: راه‌اندازی دیتابیس
+python database/db_manager.py
+
+# مرحله 3: اجرای برنامه
+python app/vulnerable_app.py
+
+# مرحله 4: دسترسی به برنامه
+# مرورگر: http://localhost:5000
+                            </code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- فوتر -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="text-center text-light">
+                    <hr class="bg-light">
+                    <p class="mb-2">
+                        <i class="bi bi-c-circle"></i>
+                        آزمایشگاه تزریق SQL - پروژه آموزشی
+                    </p>
+                    <small class="text-muted">
+                        این پروژه فقط برای اهداف آموزشی طراحی شده است. 
+                        استفاده از این ابزارها برای تست سیستم‌های بدون مجوز غیرقانونی است.
+                    </small>
+                    <div class="mt-3">
+                        <a href="/dashboard" class="btn btn-outline-light btn-sm">
+                            <i class="bi bi-speedometer2"></i>
+                            رفتن به داشبورد
+                        </a>
+                        <button class="btn btn-outline-light btn-sm" onclick="toggleLanguage()">
+                            <i class="bi bi-translate"></i>
+                            تغییر زبان
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function toggleLanguage() {
+            const isRTL = document.documentElement.dir === 'rtl';
+            document.documentElement.dir = isRTL ? 'ltr' : 'rtl';
+            document.documentElement.lang = isRTL ? 'en' : 'fa';
+        }
+        
+        // نمایش خودکار راهنمای شروع در اولین بازدید
+        if(!localStorage.getItem('firstVisit')) {
+            localStorage.setItem('firstVisit', 'true');
+            setTimeout(() => {
+                const quickStart = new bootstrap.Collapse(document.getElementById('quickStart'));
+                quickStart.show();
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

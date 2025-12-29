@@ -1,0 +1,140 @@
+# SQL Injection Testing Lab
+
+A comprehensive environment for learning, testing, and defending against SQL injection attacks.
+
+## 🎯 Purpose
+
+This lab provides:
+1. **Vulnerable application** with intentional SQL injection flaws
+2. **Testing tools** for various SQL injection techniques
+3. **Defense mechanisms** to learn protection methods
+4. **Educational environment** for security testing
+
+## 📁 Project Structure
+
+
+sqlite-injection-lab/
+├── database/
+│ ├── app.db # SQLite database file
+│ ├── db_manager.py # Database management and setup
+│ └── schema.sql # Database schema (to be created)
+├── scripts/
+│ ├── advanced_attacks.py # Advanced attack techniques
+│ ├── automated_pentest.py # Automated penetration testing
+│ ├── ids_system.py # Intrusion Detection System
+│ ├── sqlmap_integration.py # SQLMap integration
+│ └── exploit_scripts/
+│ ├── time_based_exploit.py # Time-based blind SQLi
+│ ├── union_exploit.py # Union-based SQLi
+│ ├── blind_exploit.py # Boolean blind SQLi
+│ ├── second_order_exploit.py # Second-order SQLi
+│ └── error_based_exploit.py # Error-based SQLi
+├── app/
+│ ├── vulnerable_app.py # Vulnerable Flask application
+│ ├── secure_db.py # Secure database library
+│ ├── waf_middleware.py # Web Application Firewall
+│ ├── templates/
+│ │ ├── index.html # Home page
+│ │ ├── vulnerable_login.html # Vulnerable login page
+│ │ ├── secure_login.html # Secure login page
+│ │ ├── dashboard.html # User dashboard
+│ │ ├── vulnerable_search.html # Vulnerable search
+│ │ └── vulnerable_report.html # Vulnerable reports
+│ └── static/
+│ └── style.css # CSS styles
+├── payloads/
+│ ├── sqlite_payloads.txt # Basic SQLite payloads
+│ ├── bypass_waf.txt # WAF bypass techniques
+│ ├── advanced_injection.txt # Advanced injection payloads
+│ └── payload_generator.py # Payload generator
+├── logs/ # Application and security logs
+├── reports/ # Test reports
+├── config.py # Configuration file
+└── README.md # This file
+
+
+
+## 🚀 Quick Start
+
+### 1. Prerequisites
+- Python 3.8+
+- pip package manager
+
+### 2. Installation
+```bash
+# Clone or create the project directory
+cd sqlite-injection-lab
+
+# Install required packages
+pip install -r requirements.txt
+
+# Setup the database
+python database/db_manager.py
+
+# Start the vulnerable application
+python app/vulnerable_app.py
+
+
+# Run automated penetration test
+python scripts/automated_pentest.py http://localhost:5000
+
+# Test specific exploit techniques
+python scripts/exploit_scripts/union_exploit.py http://localhost:5000/vulnerable_search?q=test
+
+# Run IDS system
+python scripts/ids_system.py
+
+# Integrate with SQLMap
+python scripts/sqlmap_integration.py http://localhost:5000/vulnerable_login --basic
+
+
+# Generate payloads
+python payloads/payload_generator.py
+
+Database connection errors:
+# Ensure SQLite is installed
+# Check file permissions
+chmod 755 database/app.db
+
+
+
+
+Port already in use:
+
+# Change port in config.py
+# Or kill existing process
+lsof -ti:5000 | xargs kill -9
+
+
+
+Missing dependencies:
+# Install requirements
+pip install -r requirements.txt
+
+
+
+
+
+Template errors:
+
+# Ensure templates are in correct directory
+# Check file encoding (should be UTF-8)
+
+
+
+# 1. نصب پیش‌نیازها
+pip install flask sqlite3
+
+# 2. تنظیم دیتابیس
+python database/db_manager.py
+
+# 3. راه‌اندازی برنامه
+python app/vulnerable_app.py
+
+# 4. تست‌های مختلف
+python scripts/automated_pentest.py http://localhost:5000
+python scripts/exploit_scripts/union_exploit.py http://localhost:5000/vulnerable_search?q=test
+python scripts/exploit_scripts/blind_exploit.py http://localhost:5000/vulnerable_login
+
+
+

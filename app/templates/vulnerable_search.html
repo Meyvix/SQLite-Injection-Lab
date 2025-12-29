@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vulnerable Search - SQL Injection Lab</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #dc3545 0%, #fd7e14 100%);
+            min-height: 100vh;
+            padding-top: 20px;
+        }
+        .search-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+        }
+        .danger-badge {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #dc3545;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+        .product-card {
+            transition: transform 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        .injection-hint {
+            border-left: 4px solid #dc3545;
+            background: #fff5f5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="search-container position-relative">
+                    <span class="danger-badge">🚨 VULNERABLE</span>
+                    <h2 class="text-danger mb-3">🔍 Vulnerable Product Search</h2>
+                    <p class="text-muted">
+                        This search functionality is vulnerable to UNION-based SQL injection.
+                        The search term is directly concatenated into the SQL query.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Form -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="search-container">
+                    <form method="GET" class="mb-4">
+                        <div class="input-group input-group-lg">
+                            <input type="text" 
+                                   class="form-control" 
+                                   name="q" 
+                                   placeholder="Search products by name or description..."
+                                   value="{{ search_term }}"
+                                   autocomplete="off">
+                            <button class="btn btn-danger" type="submit">
+                                <i class="bi bi-search"></i> Search
+                            </button>
+                        </div>
+                        <div class="form-text mt-2">
+                            ⚠️ <strong>Warning:</strong> This search is vulnerable to SQL injection attacks
+                        </div>
+                    </form>
+
+                    <!-- Quick Test Buttons -->
+                    <div class="mb-4">
+                        <h6 class="mb-2">⚡ Quick Test Queries:</h6>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="?q=test" class="btn btn-outline-secondary btn-sm">test</a>
+                            <a href="?q=laptop" class="btn btn-outline-secondary btn-sm">laptop</a>
+                            <a href="?q=book" class="btn btn-outline-secondary btn-sm">book</a>
+                            <a href="?q=' OR '1'='1" class="btn btn-outline-danger btn-sm">' OR '1'='1</a>
+                            <a href="?q=' UNION SELECT NULL,NULL,NULL,NULL --" class="btn btn-outline-danger btn-sm">Test UNION</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Injection Examples -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="search-container injection-hint">
+                    <h5 class="text-danger mb-3">🧪 SQL Injection Examples</h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-header bg-danger text-white">
+                                    <strong>Union-Based Injection</strong>
+                                </div>
+                                <div class="card-body">
+                                    <code>' UNION SELECT name, sql, NULL, NULL FROM sqlite_master --</code>
+                                    <p class="mt-2 mb-0"><small>Extracts database table structure</small></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-header bg-danger text-white">
+                                    <strong>Data Extraction</strong>
+                                </div>
+                                <div class="card-body">
+                                    <code>' UNION SELECT username, password_hash, email, NULL FROM users --</code>
+                                    <p class="mt-2 mb-0"><small>Extracts user credentials</small></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-header bg-warning text-dark">
+                                    <strong>Version Detection</strong>
+                                </div>
+                                <div class="card-body">
+                                    <code>' UNION SELECT sqlite_version(), NULL, NULL, NULL --</code>
+                                    <p class="mt-2 mb-0"><small>Detects SQLite version</small></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card mb-3">
+                                <div class="card-header bg-warning text-dark">
+                                    <strong>Column Count</strong>
+                                </div>
+                                <div class="card-body">
+                                    <code>' ORDER BY 1 --</code>
+                                    <p class="mt-2 mb-0"><small>Determines number of columns</small></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Results -->
+        <div class="row">
+            <div class="col-12">
+                <div class="search-container">
+                    <h4 class="mb-4">
+                        Search Results
+                        {% if search_term %}
+                            <span class="badge bg-secondary">"{{ search_term }}"</span>
+                        {% endif %}
+                    </h4>
+
+                    {% if results %}
+                        <div class="row">
+                            {% for product in results %}
+                            <div class="col-md-4 mb-4">
+                                <div class="card product-card h-100">
+                                    <div class="card-body">
+                                        <h5 class="card-title">{{ product['name'] }}</h5>
+                                        <p class="card-text text-muted">
+                                            {{ product['description'] or 'No description available' }}
+                                        </p>
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="h5 text-success">${{ "%.2f"|format(product['price']) }}</span>
+                                            <span class="badge bg-info">Stock: {{ product['stock'] }}</span>
+                                        </div>
+                                        <div class="mt-3">
+                                            <small class="text-muted">
+                                                ID: {{ product['id'] }} | Category: {{ product['category'] or 'N/A' }}
+                                            </small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% elif search_term %}
+                        <div class="alert alert-warning">
+                            <h5>⚠️ No products found</h5>
+                            <p>No products match your search term: <strong>"{{ search_term }}"</strong></p>
+                            <p class="mb-0">Try a different search term or use SQL injection payloads to extract data.</p>
+                        </div>
+                    {% else %}
+                        <div class="alert alert-info">
+                            <h5>🔍 Ready to Search</h5>
+                            <p>Enter a search term above to find products.</p>
+                            <p class="mb-0">Try SQL injection payloads to test the vulnerability.</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- SQL Query Display -->
+        {% if search_term %}
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="search-container bg-dark text-light">
+                    <h6 class="text-warning mb-3">📝 Generated SQL Query:</h6>
+                    <code class="text-light" style="font-size: 0.9em;">
+SELECT id, name, description, price<br>
+FROM products<br>
+WHERE name LIKE '%{{ search_term }}%'<br>
+OR description LIKE '%{{ search_term }}%'
+                    </code>
+                    <div class="mt-3">
+                        <small class="text-warning">
+                            ⚠️ Notice how the search term is directly inserted into the query without parameterization.
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Navigation -->
+        <div class="row mt-4">
+            <div class="col-12 text-center">
+                <a href="/dashboard" class="btn btn-secondary me-2">
+                    <i class="bi bi-arrow-left"></i> Back to Dashboard
+                </a>
+                <a href="/" class="btn btn-outline-light">
+                    <i class="bi bi-house-door"></i> Home
+                </a>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="text-center text-light">
+                    <hr class="bg-light">
+                    <p class="mb-1">SQL Injection Testing Lab - Educational Purpose Only</p>
+                    <small>This page demonstrates a real SQL injection vulnerability. Do not use on production systems.</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
